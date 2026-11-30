@@ -3,6 +3,7 @@ services:
     name: lab6-lavalust-api
     runtime: docker
     dockerfilePath: ./api/Dockerfile
+    healthCheckPath: /
     envVars:
       - key: APP_ENV
         value: production
@@ -19,7 +20,7 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: DB_CHARSET
-        value: false
+        value: utf8mb4
       - key: DB_PREFIX
         value: ""
       - key: APP_KEY

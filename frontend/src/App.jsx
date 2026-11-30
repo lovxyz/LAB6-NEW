@@ -7,7 +7,7 @@ import ProductModal from './components/ProductModal.jsx'
 import ConfirmModal from './components/ConfirmModal.jsx'
 import Toast from './components/Toast.jsx'
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8080/api').replace(/\/$/, '')
+const API_URL = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8080/api' : '')).replace(/\/$/, '')
 const emptyProduct = { product_name: '', description: '', price: '', quantity: '' }
 
 function App() {
