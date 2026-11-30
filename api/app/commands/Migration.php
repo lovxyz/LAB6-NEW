@@ -66,13 +66,16 @@ class Migration
             $route = static::$route_map[$action];
         }
 
-        $index = PUBLIC_DIR . 'index.php.tmp';
+        $index = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'index.php';
         if (!file_exists($index)) {
             echo danger("index.php not found at: {$index}");
             exit(1);
         }
 
         $command = sprintf('php %s %s', escapeshellarg($index), escapeshellarg($route));
-        passthru($command);
+        passthru($command, $status);
+        if ($status !== 0) {
+            exit($status);
+        }
     }
 }
