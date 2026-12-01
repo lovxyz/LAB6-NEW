@@ -1,0 +1,30 @@
+<?php
+defined('PREVENT_DIRECT_ACCESS') OR exit('No direct script access allowed');
+
+class Migration_create_products_table
+{
+    private $_lava;
+
+    public function __construct()
+    {
+        $this->_lava = lava_instance();
+        $this->_lava->call->dbforge();
+    }
+
+    public function up()
+    {
+        $this->_lava->dbforge->reset()->add_fields([
+            'id' => ['type'=>'INT','unsigned'=>TRUE,'null'=>FALSE,'auto_increment'=>TRUE],
+            'product_name' => ['type'=>'VARCHAR','constraint'=>100,'null'=>FALSE],
+            'description' => ['type'=>'TEXT','null'=>FALSE],
+            'price' => ['type'=>'DECIMAL','constraint'=>'10,2','null'=>FALSE,'default'=>0.00],
+            'quantity' => ['type'=>'INT','null'=>FALSE,'default'=>0],
+            'created_at' => ['type'=>'TIMESTAMP','null'=>FALSE,'default'=>'CURRENT_TIMESTAMP'],
+        ])->add_key('id', primary: TRUE)->create_table('products');
+    }
+
+    public function down()
+    {
+        $this->_lava->dbforge->drop_table('products');
+    }
+}

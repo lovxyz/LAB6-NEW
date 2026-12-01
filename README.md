@@ -282,3 +282,18 @@ LavaLust Framework is open-source software licensed under the **[MIT License](ht
 - **GitHub Repository:** [https://github.com/ronmarasigan/lavalust](https://github.com/ronmarasigan/lavalust)
 - **Documentation:** [https://lavalust.netlify.app](https://lavalust.netlify.app)
 - **Report an Issue:** [https://github.com/ronmarasigan/lavalust/issues](https://github.com/ronmarasigan/lavalust/issues)
+
+---
+
+# Laboratory Exercise No. 5 — LavaLust Product CRUD
+
+A responsive, session-authenticated CRUD application for managing products with LavaLust and Aiven MySQL.
+
+## Local setup
+
+1. Copy `.env.example` to `.env`.
+2. Set `DB_*` variables to the Aiven MySQL credentials.
+3. Set `DB_SSL_CA` to the local path of Aiven's CA certificate if SSL verification is required.
+4. Set `ADMIN_USER`, `ADMIN_PASSWORD`, and a long `APP_KEY`.
+5. Run the SQL in `database/products.sql` in Aiven/MySQL.
+6. Start Apache/XAMPP and open `http://localhost/LAB5/public/`.

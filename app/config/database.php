@@ -66,6 +66,8 @@ $database['main'] = array(
     'database'	=> getenv('DB_NAME') ?: '',
     'charset'	=> getenv('DB_CHARSET') ?: '',
     'dbprefix'	=> getenv('DB_PREFIX') ?: '',
+    'ssl_ca'    => getenv('DB_SSL_CA') ?: '',
+    'ssl_verify'=> getenv('DB_SSL_VERIFY') ?: '1',
     // Optional for SQLite
     'path'      => ''
 );

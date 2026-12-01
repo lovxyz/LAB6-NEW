@@ -44,4 +44,16 @@ defined('PREVENT_DIRECT_ACCESS') OR exit('No direct script access allowed');
 */
 /** @var object $router **/
 
-$router->get('/', 'Welcome::index');
+$router->get('/', 'Auth::login');
+$router->get('/login', 'Auth::login');
+$router->post('/login', 'Auth::authenticate');
+$router->post('/logout', 'Auth::logout');
+
+$router->group(['prefix' => '/products', 'middleware' => 'auth'], function ($router) {
+    $router->get('/', 'Products::index');
+    $router->get('/create', 'Products::create');
+    $router->post('/store', 'Products::store');
+    $router->get('/edit/{id}', 'Products::edit');
+    $router->post('/update/{id}', 'Products::update');
+    $router->post('/delete/{id}', 'Products::delete');
+});
