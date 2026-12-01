@@ -50,4 +50,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://lab6-new-1.onrender.com/api
