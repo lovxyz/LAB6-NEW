@@ -270,10 +270,18 @@ class Database {
 
         if ($driver === 'mysql') {
             if (!empty($database_config['ssl_ca'])) {
-                $options[PDO::MYSQL_ATTR_SSL_CA] = $database_config['ssl_ca'];
+                if (class_exists('Pdo\Mysql') && defined('Pdo\Mysql::ATTR_SSL_CA')) {
+                    $options[constant('Pdo\Mysql::ATTR_SSL_CA')] = $database_config['ssl_ca'];
+                } elseif (defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                    $options[PDO::MYSQL_ATTR_SSL_CA] = $database_config['ssl_ca'];
+                }
             }
-            if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
-                $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = ($database_config['ssl_verify'] ?? '1') !== '0';
+
+            $ssl_verify = ($database_config['ssl_verify'] ?? '1') !== '0';
+            if (class_exists('Pdo\Mysql') && defined('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT')) {
+                $options[constant('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT')] = $ssl_verify;
+            } elseif (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = $ssl_verify;
             }
         }
 
