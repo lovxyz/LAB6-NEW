@@ -12,11 +12,11 @@ class Seed_admin_user
 
     public function up()
     {
-        $username = trim((string) (getenv('DEMO_ADMIN_USERNAME') ?: ''));
-        $password = (string) (getenv('DEMO_ADMIN_PASSWORD') ?: '');
+        $username = trim((string) (getenv('ADMIN_USER') ?: getenv('DEMO_ADMIN_USERNAME') ?: ''));
+        $password = (string) (getenv('ADMIN_PASSWORD') ?: getenv('DEMO_ADMIN_PASSWORD') ?: '');
 
         if ($username === '' || $password === '') {
-            throw new RuntimeException('DEMO_ADMIN_USERNAME and DEMO_ADMIN_PASSWORD must be set before seeding the admin user.');
+            throw new RuntimeException('ADMIN_USER and ADMIN_PASSWORD must be set before seeding the admin user. DEMO_* variables remain supported for local compatibility.');
         }
 
         $stmt = $this->_lava->db->raw(
@@ -37,7 +37,7 @@ class Seed_admin_user
 
     public function down()
     {
-        $username = trim((string) (getenv('DEMO_ADMIN_USERNAME') ?: ''));
+        $username = trim((string) (getenv('ADMIN_USER') ?: getenv('DEMO_ADMIN_USERNAME') ?: ''));
 
         if ($username !== '') {
             $this->_lava->db->raw('DELETE FROM users WHERE username = ? AND role = ?', [$username, 'admin']);

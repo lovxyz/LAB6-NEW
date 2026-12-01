@@ -268,6 +268,28 @@ class Database {
             PDO::ATTR_EMULATE_PREPARES   => false,
         );
 
+        if ($driver === 'mysql') {
+            $sslVerify = filter_var(getenv('DB_SSL_VERIFY') ?: '1', FILTER_VALIDATE_BOOLEAN);
+
+            $sslVerifyConstant = null;
+            if (defined('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT')) {
+                $sslVerifyConstant = constant('Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT');
+            } elseif (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                $sslVerifyConstant = PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+            }
+
+            if ($sslVerifyConstant !== null) {
+                $options[$sslVerifyConstant] = $sslVerify;
+            }
+
+            $sslCa = getenv('DB_SSL_CA') ?: '';
+            if ($sslCa !== '' && defined('Pdo\Mysql::ATTR_SSL_CA')) {
+                $options[constant('Pdo\Mysql::ATTR_SSL_CA')] = $sslCa;
+            } elseif ($sslCa !== '' && defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+            }
+        }
+
         try {
             $this->db = new PDO($dsn, $username, $password, $options);
             $this->driver = $this->db->getAttribute(PDO::ATTR_DRIVER_NAME);
