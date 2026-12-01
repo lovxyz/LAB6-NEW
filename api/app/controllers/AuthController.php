@@ -27,7 +27,7 @@ class AuthController extends Controller {
         }
 
         $stmt = $this->db->raw(
-            'SELECT id, username, email, password, role, is_active FROM users WHERE username = ? LIMIT 1',
+            'SELECT id, username, password, role, is_active FROM users WHERE username = ? LIMIT 1',
             [$username]
         );
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -52,7 +52,6 @@ class AuthController extends Controller {
                 'id' => (int) $user['id'],
                 'name' => $user['username'],
                 'username' => $user['username'],
-                'email' => $user['email'],
                 'role' => $user['role'],
             ],
         ]);
